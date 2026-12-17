@@ -1,7 +1,7 @@
 [build-system]
 # uv is the only supported Python toolchain in this org (RECETOX policy D7):
 # dependencies, environments, lockfile, build, publish and version bumps.
-requires = ["uv_build>=0.13,<0.14"]
+requires = ["uv_build>=0.13.15,<0.14"]
 build-backend = "uv_build"
 
 [project]
