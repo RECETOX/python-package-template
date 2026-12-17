@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # uv ecosystem = pyproject.toml + uv.lock together (Dependabot has native uv
+  # support; there is no pip/poetry path in this org any more - policy D7).
+  # CI installs with `uv sync --locked`, so these PRs must be merged, not
+  # rebased forever: a stale lockfile fails CI.
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      python-deps:
+        patterns:
+          - "*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,60 @@
+# All CI logic lives in RECETOX/github-actions (.github/workflows/*.yml@v1).
+# This file only declares which reusable workflow to call and which inputs to
+# pass. Do not add steps here - change the shared workflow upstream instead.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      test_pypi:
+        description: "Dry-run publish to TestPyPI instead of PyPI"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: RECETOX/github-actions/.github/workflows/python-package.yml@v1
+    with:
+      # Defaults: every officially supported CPython version x
+      # (ubuntu-latest, windows-latest, macos-latest), lint + typecheck on,
+      # coverage via Codecov. Declare only combinations that genuinely
+      # cannot run, e.g.:
+      # exclude: '["3.11+windows-latest"]'   # keep an issue link as comment
+      python_versions: auto
+      extras: "[test]"
+      coverage: codecov
+    secrets:
+      codecov_token: ${{ secrets.CODECOV_TOKEN }}
+
+  docs:
+    needs: ci
+    uses: RECETOX/github-actions/.github/workflows/docs.yml@v1
+    with:
+      working-directory: .
+      docs_extra: docs   # must match .readthedocs.yaml's python.install extras
+      # Read the Docs publishes; this job only proves the RTD build works, so
+      # it needs no Pages/deploy permissions and no secrets.
+
+  publish:
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    needs: ci
+    uses: RECETOX/github-actions/.github/workflows/python-publish.yml@v1
+    with:
+      test_pypi: ${{ github.event_name == 'workflow_dispatch' && inputs.test_pypi }}
+    permissions:
+      id-token: write # OIDC trusted publishing - no API token involved
+    # NOTE: the 'pypi'/'test-pypi' job environment is set inside the reusable
+    # workflow (job-level `environment` cannot be set by workflow_call callers).

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "packagename"
+abstract: "{{SUMMARY}}"
+type: software
+authors:
+  - name: "RECETOX Maintainers"
+repository-code: "https://github.com/RECETOX/packagename"
+license: MIT
+# Add a DOI once the first release is archived (e.g. GitHub releases with
+# Zenodo DOIs); cite the concept DOI so citations accumulate across versions:
+# doi: "10.5281/zenodo.<identifier>"
+# date-released: "YYYY-MM-DD"
+# version: "x.y.z"

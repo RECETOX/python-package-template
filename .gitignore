@@ -1,0 +1,29 @@
+# Byte-code / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+
+# Coverage
+.coverage
+coverage.xml
+htmlcov/
+
+# Documentation builds
+site/
+docs/_build/
+
+# Editors
+.idea/
+.vscode/

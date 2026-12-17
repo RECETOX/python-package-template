@@ -1,0 +1,26 @@
+# Read the Docs is this package's only documentation host (RECETOX policy D2').
+# No secrets, no Pages deploy, nothing to click: RTD builds from this file, and
+# when a v2 file is present RTD ignores its dashboard settings entirely. CI runs
+# the same build (RECETOX/github-actions docs.yml), so "works on RTD" and "green
+# in CI" are the same statement.
+# Docs deps live in the [docs] extra of pyproject.toml and resolve through
+# uv.lock - the same resolution CI uses (D7). https://docs.readthedocs.com/platform/stable/config-file/v2.html
+version: 2
+
+build:
+  os: ubuntu-24.04
+  tools:
+    python: "3.12"
+
+mkdocs:
+  configuration: mkdocs.yml
+  fail_on_warning: true
+
+# RTD allows only ONE install entry with method: uv, and uv is the only
+# supported Python tool in this org: this runs `uv sync --extra docs`.
+python:
+  install:
+    - method: uv
+      command: sync
+      extras:
+        - docs

@@ -1,0 +1,10 @@
+# Runs the same ruff lint + format rules the shared CI applies. Bump the pinned
+# rev with `uvx pre-commit autoupdate` (or Dependabot) in a small PR; keep it
+# close to the org ruff pin in RECETOX/github-actions versions/tool-versions.txt.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format

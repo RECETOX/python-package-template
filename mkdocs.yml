@@ -1,0 +1,26 @@
+site_name: Packagename
+site_description: "{{SUMMARY}}"
+# Read the Docs serves the site (policy D2'); this URL is what the canonical
+# link rel and the sitemap point at, so it must be the RTD slug, not Pages.
+site_url: https://packagename.readthedocs.io/
+repo_url: https://github.com/RECETOX/packagename
+docs_dir: docs
+
+theme:
+  name: material
+
+nav:
+  - Home: index.md
+  - API reference: reference.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
