@@ -55,6 +55,9 @@ jobs:
     with:
       test_pypi: ${{ github.event_name == 'workflow_dispatch' && inputs.test_pypi }}
     permissions:
+      contents: read    # job-level permissions REPLACE the workflow-level set, and
+                        # python-publish.yml declares contents: read - omitting this
+                        # line makes GitHub reject the whole file before any job runs
       id-token: write # OIDC trusted publishing - no API token involved
     # NOTE: the 'pypi'/'test-pypi' job environment is set inside the reusable
     # workflow (job-level `environment` cannot be set by workflow_call callers).
