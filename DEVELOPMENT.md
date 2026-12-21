@@ -132,9 +132,9 @@ import os
 
 import pytest
 
+
 @pytest.mark.skipif(os.getenv("CI") is not None, reason="needs a local display")
-def test_opens_plot():
-    ...
+def test_opens_plot(): ...
 ```
 
 - Recurring conditions belong in a registered marker (the template's
@@ -143,8 +143,7 @@ def test_opens_plot():
 
 ```python
 @pytest.mark.requires_external_service
-def test_uses_live_api():
-    ...
+def test_uses_live_api(): ...
 ```
 
 - Long-running or environment-specific suites (nightly, integration against

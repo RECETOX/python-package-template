@@ -80,17 +80,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--name",
         required=True,
-        help="new package name: lowercase letters, digits, '.', '-', '_' "
-        "(e.g. my-package)",
+        help="new package name: lowercase letters, digits, '.', '-', '_' (e.g. my-package)",
     )
     parser.add_argument(
         "--summary",
         default="One-line summary of what this package does.",
         help="short description used in pyproject.toml, README and docs",
     )
-    parser.add_argument(
-        "--author", default=DEFAULT_AUTHOR, help="maintainer display name"
-    )
+    parser.add_argument("--author", default=DEFAULT_AUTHOR, help="maintainer display name")
     parser.add_argument("--email", default=DEFAULT_EMAIL, help="maintainer email")
     args = parser.parse_args(argv)
     if not VALID_NAME.match(args.name):
@@ -151,11 +148,7 @@ def rewrite_files(root: Path, patterns, self_path: Path) -> int:
 
 def rename_paths(root: Path, name_pattern: re.Pattern[str], mapping) -> int:
     renamed = 0
-    paths = [
-        p
-        for p in root.rglob("*")
-        if ".git" not in p.parts and p != root and p.exists()
-    ]
+    paths = [p for p in root.rglob("*") if ".git" not in p.parts and p != root and p.exists()]
     for path in sorted(paths, key=lambda p: len(p.parts), reverse=True):
         if not path.exists():
             continue
@@ -183,8 +176,10 @@ def relock(root: Path) -> None:
     if not (root / "uv.lock").is_file():
         return
     if not shutil.which("uv"):
-        print("\nNOTE - uv is not on PATH: run 'uv lock' manually before pushing"
-              " (CI installs strictly from uv.lock).")
+        print(
+            "\nNOTE - uv is not on PATH: run 'uv lock' manually before pushing"
+            " (CI installs strictly from uv.lock)."
+        )
         return
     proc = subprocess.run(["uv", "lock"], cwd=root, capture_output=True, text=True)
     if proc.returncode:

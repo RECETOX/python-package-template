@@ -64,6 +64,9 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM"]
 
 [tool.mypy]
 python_version = "3.11"
+# CI runs plain `mypy` with no path argument, so this line IS the type-check scope:
+# src only, which keeps docs/conf.py out of it. Passing a path on the command line
+# would replace this, not narrow it - `mypy .` type checks docs/ too.
 files = ["src"]
 
 [tool.pytest.ini_options]
