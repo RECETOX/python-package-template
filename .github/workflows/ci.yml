@@ -41,12 +41,10 @@ jobs:
 
   docs:
     needs: ci
+    # Read the Docs publishes; this job only proves the RTD build works, so it needs no
+    # Pages/deploy permissions and no secrets. Both builders are covered by the sandboxes
+    # (Sphinx in qa-py-sandbox, mkdocs in qa-py-sandbox-b).
     uses: RECETOX/github-actions/.github/workflows/docs.yml@v1
-    with:
-      working-directory: .
-      docs_extra: docs   # must match .readthedocs.yaml's python.install extras
-      # Read the Docs publishes; this job only proves the RTD build works, so
-      # it needs no Pages/deploy permissions and no secrets.
 
   publish:
     if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
